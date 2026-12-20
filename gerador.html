@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Personalize a caça ao tesouro · Lumilu</title>
+<meta name="description" content="Preencha o nome e o sexo de cada criança e gere o material personalizado da Caça ao Tesouro Lumilu, Missão Férias, pronto para imprimir.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="panel gerador active" id="panel-gerador">
+  <main class="wrap">
+    <div class="no-print">
+      <p class="eyebrow">Studio Magioh apresenta · Lumilu em missão de férias</p>
+      <h1>Personalize a caça ao tesouro</h1>
+      <p class="lead">Preencha o nome e o sexo de cada criança.<br>O material personalizado aparece na hora, pronto para imprimir.</p>
+
+      <form class="formpanel" id="g-form">
+        <label>Quem vai brincar? <span class="hint">Nome e sexo de cada criança, até 4 crianças.</span></label>
+        <div id="g-criancas"></div>
+        <button class="ghost" type="button" id="g-add">+ Adicionar outra criança</button>
+
+        <div class="rota-box">
+          <p class="rota-title">Os esconderijos já vêm prontos</p>
+          <p class="rota-text">A rota passa só por lugares comuns de qualquer casa, sem você precisar pensar em nada. O primeiro cartão você entrega em mãos.</p>
+          <ol class="rota" id="g-rota"></ol>
+          <p class="rota-note">Se algum lugar não existir na sua casa, esconda o cartão no lugar mais parecido e dê uma dica extra na hora da brincadeira.</p>
+        </div>
+
+        <p class="error" id="g-error"></p>
+        <p class="error" id="g-stale" style="color:var(--muted)">Você alterou os dados. Gere a prévia de novo para o material ficar atualizado.</p>
+        <div class="actions">
+          <button class="primary" type="submit">Ver a prévia personalizada</button>
+          <button class="ghost" type="button" id="g-download" style="display:none">Baixar arquivo</button>
+        </div>
+        <p class="privacy">O nome da criança é usado só para montar a sua caça ao tesouro aqui no seu navegador.<br>Nada é enviado nem guardado por nós.</p>
+      </form>
+    </div>
+
+    <section id="preview" aria-live="polite"></section>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/gerador.js"></script>
+</body>
+</html>
