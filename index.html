@@ -12,6 +12,8 @@
   var rotas=["gerador","mensagem","mensagem-final","termos","privacidade","reembolso"];
   var hash=window.location.hash.replace(/^#/,"");
   var rota=hash.split("?")[0];
+  if(rota==="sfftaswj") rota="gerador";
+  else if(rota==="gerador") rota="vendas";
   document.documentElement.setAttribute("data-route",
     rotas.indexOf(rota)>=0?rota:"vendas");
 })();
@@ -1188,8 +1190,8 @@ a.legal-back{text-decoration:none;display:inline-block}
 @media (max-width:800px){.legal a{padding-top:3px;padding-bottom:3px}}
 
 
-/* Arquivo unico: vistas por hash (#gerador, #mensagem, #mensagem-final,
-   #termos, #privacidade, #reembolso). A rota e marcada no <html> antes
+/* Arquivo unico: vistas por hash (codigo do gerador, #mensagem,
+   #mensagem-final, #termos, #privacidade, #reembolso). A rota e marcada no <html> antes
    da primeira pintura, para abrir direto na vista certa sem piscar a
    pagina de vendas. */
 .panel{display:none!important}
@@ -3212,7 +3214,8 @@ function criarTocador(prefixo, painel, montarSrc, aoRenderizar){
   function rotaDoHash(){
     var hash=window.location.hash.replace(/^#/,"");
     var rota=hash.split("?")[0];
-    if(Object.prototype.hasOwnProperty.call(TITULOS,rota)) return rota;
+    if(rota==="sfftaswj") return "gerador";
+    if(rota!=="gerador"&&Object.prototype.hasOwnProperty.call(TITULOS,rota)) return rota;
     return "vendas";
   }
   function aplicarMensagem(rota){
